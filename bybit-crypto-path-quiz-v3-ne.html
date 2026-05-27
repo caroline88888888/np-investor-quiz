@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>आफ्नो क्रिप्टो बाटो फेला पार्नुहोस् - Bybit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#FF9C2E;--orange-dark:#E08518;--orange-light:rgba(255,156,46,.12);--orange-faint:rgba(255,156,46,.06);
+  --black:#000;--white:#fff;
+  --g50:#F8F9FA;--g100:#F0F0F0;--g200:#E0E0E0;--g400:#AAAAAA;--g600:#666;--g800:#222;
+  --radius-pill:100px;--radius-card:14px;--radius-option:12px;
+  --ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(0,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Devanagari','Inter',-apple-system,sans-serif;background:var(--white);color:var(--black);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.brand-rule{height:3px;background:linear-gradient(90deg,var(--orange) 0%,#FFB84E 100%);width:100%}
+.header{padding:16px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--g200);position:sticky;top:0;background:var(--white);z-index:20}
+.logo-svg{display:block;height:26px;width:auto;user-select:none}
+.header-tag{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--g400)}
+.main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:52px 24px 120px}
+.container{width:100%;max-width:640px}
+.screen{display:none}
+.screen.active{display:block}
+.screen.anim-fade{animation:fadeUp .35s var(--ease-out) both}
+.screen.anim-slide-right{animation:slideRight .35s var(--ease-out) both}
+.screen.anim-slide-left{animation:slideLeft .35s var(--ease-out) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+.intro-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+.intro-title{font-size:50px;font-weight:800;line-height:1.04;color:var(--black);margin-bottom:20px}
+.intro-title span{display:block;color:var(--orange)}
+.intro-body{font-size:16px;color:var(--g600);line-height:1.7;max-width:480px;margin-bottom:36px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:44px}
+.stat-card{background:var(--g50);border:1.5px solid var(--g200);border-radius:12px;padding:16px 12px;text-align:center;transition:border-color .2s}
+.stat-card:hover{border-color:var(--orange)}
+.stat-num{font-size:28px;font-weight:800;color:var(--orange);line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--g400)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:15px;font-weight:700;padding:14px 30px;border-radius:var(--radius-pill);border:none;cursor:pointer;transition:background .15s,border-color .15s,transform .1s,opacity .15s;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--orange);color:var(--black)}
+.btn-primary:hover{background:var(--orange-dark)}
+.btn-primary:disabled{background:var(--g200);color:var(--g400);cursor:not-allowed;transform:none}
+.btn-outline{background:transparent;color:var(--orange);border:2px solid var(--orange)}
+.btn-outline:hover{background:var(--orange-faint)}
+.btn-ghost{background:transparent;color:var(--g400);border:none;padding:14px 10px;font-size:14px;font-weight:600}
+.btn-ghost:hover{color:var(--g800)}
+.btn-sm{font-size:13px;padding:10px 22px}
+.progress-area{margin-bottom:40px}
+.progress-bar-wrap{height:2px;background:var(--g100);border-radius:1px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--orange);border-radius:1px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.q-num{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange)}
+.q-sep{width:1px;height:11px;background:var(--g200)}
+.q-cat{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--g400)}
+.q-text{font-size:22px;font-weight:700;color:var(--black);line-height:1.3;margin-bottom:26px}
+.options{display:flex;flex-direction:column;gap:9px;margin-bottom:32px}
+.option{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1.5px solid var(--g200);border-radius:var(--radius-option);cursor:pointer;background:var(--white);transition:border-color .15s,background .15s,transform .12s;user-select:none}
+.option:hover{border-color:var(--orange);background:var(--orange-faint);transform:translateX(3px)}
+.option.selected{border-color:var(--orange);background:var(--orange-light);transform:translateX(3px)}
+.option-badge{width:30px;height:30px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g600);flex-shrink:0;transition:background .15s,color .15s}
+.option.selected .option-badge{background:var(--orange);color:var(--black)}
+.option-label{font-size:15px;font-weight:500;color:var(--g800);line-height:1.5;flex:1}
+.option.selected .option-label{font-weight:600;color:var(--black)}
+.option-check{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--g200);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s}
+.option-check svg{opacity:0;transition:opacity .15s}
+.option.selected .option-check{border-color:var(--orange);background:var(--orange)}
+.option.selected .option-check svg{opacity:1}
+.nav-row{display:flex;justify-content:space-between;align-items:center;padding-top:4px}
+.sticky-nav{display:none}
+@media(max-width:560px){
+  .sticky-nav{display:block;position:fixed;bottom:0;left:0;right:0;padding:12px 20px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--white) 75%,transparent);z-index:30}
+  .sticky-nav-inner{display:flex;gap:10px}
+  .nav-row{display:none}
+  .option{padding:20px 18px}
+  .q-text{font-size:19px}
+  .result-actions{flex-direction:column}
+  .result-actions .btn{width:100%;justify-content:center}
+  .download-row{flex-direction:column}
+  .download-input{min-width:0}
+}
+.result-hero{display:flex;align-items:flex-start;gap:22px;margin-bottom:28px}
+.result-icon-wrap{width:80px;height:80px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;overflow:hidden}
+.result-icon svg{display:block}
+.result-icon-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent)}
+.result-hero-text{flex:1}
+.result-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--radius-pill);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.result-name{font-size:52px;font-weight:800;line-height:1;margin-bottom:10px}
+.result-tagline{font-size:17px;font-weight:700;color:var(--black);margin-bottom:6px}
+.result-desc{font-size:14px;color:var(--g600);line-height:1.65}
+.section-divider{height:1px;background:var(--g100);margin:24px 0}
+.result-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px}
+.result-card{background:var(--g50);border-radius:var(--radius-card);padding:18px 16px;border:1px solid var(--g100)}
+.card-heading{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g400);margin-bottom:13px}
+.card-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.card-list li{display:flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:500;color:var(--g800);line-height:1.45}
+.card-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.card-list a{color:var(--orange);text-decoration:underline;text-decoration-color:rgba(255,156,46,.35);text-underline-offset:2px;transition:text-decoration-color .15s}
+.card-list a:hover{text-decoration-color:var(--orange)}
+.card-list a::after{content:' ↗';font-size:9px;opacity:.7}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.download-section{background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--radius-card);padding:24px;margin-top:4px}
+.download-title{font-size:16px;font-weight:700;color:var(--black);margin-bottom:6px}
+.download-body{font-size:13px;color:var(--g600);margin-bottom:18px;line-height:1.55}
+.download-row{display:flex;gap:10px;flex-wrap:wrap}
+.download-input{flex:1;min-width:180px;padding:12px 18px;border:1.5px solid var(--g200);border-radius:var(--radius-pill);font-family:inherit;font-size:14px;font-weight:500;color:var(--black);background:var(--white);outline:none;transition:border-color .15s}
+.download-input:focus{border-color:var(--orange)}
+.download-input::placeholder{color:var(--g400)}
+.footer{text-align:center;padding:20px 24px;font-size:11px;color:var(--g400);border-top:1px solid var(--g100);line-height:1.6}
+#print-area{display:none}
+@page{size:A4;margin:0}
+@media print{
+  body>*:not(#print-area){display:none!important}
+  #print-area{display:block!important;padding:48px 56px 40px;font-family:'Noto Sans Devanagari','Inter',sans-serif;color:#000;min-height:100vh;box-sizing:border-box;display:flex!important;flex-direction:column}
+  .print-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:16px;border-bottom:3px solid #FF9C2E}
+  .print-logo svg{display:block;height:28px;width:auto}
+  .print-date{font-size:12px;color:#666}
+  .print-hero{margin-bottom:28px}
+  .print-profile-name{font-size:40px;font-weight:800;margin-bottom:6px}
+  .print-tagline{font-size:18px;font-weight:700;margin-bottom:8px}
+  .print-desc{font-size:14px;color:#444;line-height:1.65;max-width:560px}
+  .print-section{margin-bottom:24px}
+  .print-section-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #eee}
+  .print-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .print-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#222;line-height:1.45}
+  .print-dot{width:5px;height:5px;border-radius:50%;background:#FF9C2E;flex-shrink:0;margin-top:5px}
+  .print-footer{display:block;margin-top:auto;padding-top:24px;border-top:1px solid #eee;font-size:10px;color:#999;line-height:1.6}
+}
+@media(max-width:560px){
+  .intro-title{font-size:36px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .result-grid{grid-template-columns:1fr}
+  .result-name{font-size:38px}
+  .result-hero{flex-direction:column;gap:14px}
+  .header{padding:14px 20px}
+  .main{padding:36px 16px 120px}
+}
+</style>
+</head>
+<body>
+
+<div class="brand-rule"></div>
+<header class="header">
+  <svg class="logo-svg" viewBox="44 0 322 111" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M268.568 88.5358V0H285.853V88.5358H268.568Z" fill="#FF9C2E"/><path d="M44.936 110.672V22.1363H80.4992C97.7847 22.1363 107.858 31.8332 107.858 47.0056C107.858 56.8312 101.391 63.1703 96.9165 65.2833C102.263 67.7684 109.103 73.368 109.103 85.1779C109.103 101.715 97.7893 110.672 81.9967 110.672H44.936ZM79.1303 37.5522H62.2169V57.9475H79.1303C86.4662 57.9475 90.5728 53.8454 90.5728 47.7498C90.5728 41.6542 86.4708 37.5522 79.1303 37.5522ZM80.2511 73.492H62.2215V95.2516H80.2511C88.0831 95.2516 91.8177 90.2768 91.8177 84.3098C91.8177 78.3428 88.0877 73.492 80.2511 73.492Z" fill="black"/><path d="M155.388 74.3602V110.672H138.226V74.3602L111.616 22.1317H130.394L146.931 57.8188L163.22 22.1317H181.998L155.388 74.3602Z" fill="black"/><path d="M191.075 110.672V22.1363H226.638C243.923 22.1363 253.997 31.8332 253.997 47.0056C253.997 56.8312 247.529 63.1703 243.055 65.2833C248.402 67.7684 255.242 73.368 255.242 85.1779C255.242 101.715 243.928 110.672 228.135 110.672H191.075ZM225.269 37.5522H208.356V57.9475H225.269C232.605 57.9475 236.712 53.8454 236.712 47.7498C236.712 41.6542 232.61 37.5522 225.269 37.5522ZM226.39 73.492H208.36V95.2516H226.39C234.222 95.2516 237.956 90.2768 237.956 84.3098C237.956 78.3428 234.226 73.492 226.39 73.492Z" fill="black"/><path d="M341.463 37.5568V110.677H324.177V37.5568H301.049V22.1363H364.591V37.5568H341.463Z" fill="black"/></svg>
+  <span class="header-tag">क्रिप्टो प्रोफाइल क्विज</span>
+</header>
+
+<main class="main">
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="screen active anim-fade" id="screen-intro">
+    <p class="intro-eyebrow">आफ्नो बढत फेला पार्नुहोस्</p>
+    <h1 class="intro-title">आफ्नो<span>क्रिप्टो बाटो फेला पार्नुहोस्</span></h1>
+    <p class="intro-body">क्रिप्टो एकल आकार-सबैलाई-उपयुक्त होइन। तपाईं अभर्खर सुरु गर्दै हुनुहुन्छ वा गहिरो जान तयार हुनुहुन्छ - ५ छिटो प्रश्नहरूले तपाईंको प्रोफाइल म्याप गर्नेछन्, तपाईंका अन्धा स्थानहरू उजागर गर्नेछन्, र तपाईं कसरी काम गर्नुहुन्छ त्यसका लागि ठ्याक्कै बनाइएका उपकरणहरूतर्फ संकेत गर्नेछन्।</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-lbl">प्रश्नहरू</div></div>
+      <div class="stat-card"><div class="stat-num">2<span style="font-size:16px;font-weight:600">min</span></div><div class="stat-lbl">अवधि</div></div>
+      <div class="stat-card"><div class="stat-num">8</div><div class="stat-lbl">प्रोफाइलहरू</div></div>
+      <div class="stat-card"><div class="stat-num">∞</div><div class="stat-lbl">बाटोहरू</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">क्विज सुरु गर्नुहोस् &nbsp;→</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="progress-area">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar" style="width:20%"></div></div>
+    </div>
+    <div id="q-content">
+      <div class="q-meta">
+        <span class="q-num" id="q-num">प्रश्न 01</span>
+        <span class="q-sep"></span>
+        <span class="q-cat" id="q-cat"></span>
+      </div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="btn-back" onclick="goBack()">← पछि</button>
+      <button class="btn btn-primary" id="btn-next" onclick="goNext()" disabled>अर्को →</button>
+    </div>
+  </div>
+
+  <div class="sticky-nav" id="sticky-nav">
+    <div class="sticky-nav-inner">
+      <button class="btn btn-ghost" id="btn-back-m" onclick="goBack()">←</button>
+      <button class="btn btn-primary" id="btn-next-m" onclick="goNext()" disabled style="flex:1">अर्को →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="result-hero">
+      <div class="result-icon-wrap" id="result-icon-wrap"><div id="result-icon"></div></div>
+      <div class="result-hero-text">
+        <div class="result-badge" id="result-badge">✦ तपाईंको बाटो</div>
+        <div class="result-name" id="result-name">Pathfinder</div>
+        <p class="result-tagline" id="result-tagline"></p>
+        <p class="result-desc" id="result-desc"></p>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="result-grid" id="result-grid"></div>
+    <div class="result-actions">
+      <a class="btn btn-primary" id="btn-cta" href="#" target="_blank" rel="noopener" style="flex:1;min-width:200px">Bybit मा सुरु गर्नुहोस् →</a>
+      <button class="btn btn-outline btn-sm" onclick="retake()">← पुन: लिनुहोस्</button>
+    </div>
+    <div class="download-section">
+      <div class="download-title">तपाईंको सिकाइ बाटो डाउनलोड गर्नुहोस्</div>
+      <p class="download-body">आफ्नो PDF व्यक्तिगत बनाउन आफ्नो पहिलो नाम प्रविष्ट गर्नुहोस् - तपाईंको क्रिप्टो प्रोफाइल, सिकाइ रोडम्याप, र सिफारिस गरिएका उत्पादहरू, सुरक्षित गर्न तयार।</p>
+      <div class="download-row">
+        <input class="download-input" type="text" id="pdf-name" placeholder="तपाईंको पहिलो नाम">
+        <button class="btn btn-primary btn-sm" onclick="downloadPDF()">PDF डाउनलोड गर्नुहोस्</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<div id="print-area">
+  <div class="print-header">
+    <div class="print-logo"><svg viewBox="44 0 322 111" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M268.568 88.5358V0H285.853V88.5358H268.568Z" fill="#FF9C2E"/><path d="M44.936 110.672V22.1363H80.4992C97.7847 22.1363 107.858 31.8332 107.858 47.0056C107.858 56.8312 101.391 63.1703 96.9165 65.2833C102.263 67.7684 109.103 73.368 109.103 85.1779C109.103 101.715 97.7893 110.672 81.9967 110.672H44.936ZM79.1303 37.5522H62.2169V57.9475H79.1303C86.4662 57.9475 90.5728 53.8454 90.5728 47.7498C90.5728 41.6542 86.4708 37.5522 79.1303 37.5522ZM80.2511 73.492H62.2215V95.2516H80.2511C88.0831 95.2516 91.8177 90.2768 91.8177 84.3098C91.8177 78.3428 88.0877 73.492 80.2511 73.492Z" fill="black"/><path d="M155.388 74.3602V110.672H138.226V74.3602L111.616 22.1317H130.394L146.931 57.8188L163.22 22.1317H181.998L155.388 74.3602Z" fill="black"/><path d="M191.075 110.672V22.1363H226.638C243.923 22.1363 253.997 31.8332 253.997 47.0056C253.997 56.8312 247.529 63.1703 243.055 65.2833C248.402 67.7684 255.242 73.368 255.242 85.1779C255.242 101.715 243.928 110.672 228.135 110.672H191.075ZM225.269 37.5522H208.356V57.9475H225.269C232.605 57.9475 236.712 53.8454 236.712 47.7498C236.712 41.6542 232.61 37.5522 225.269 37.5522ZM226.39 73.492H208.36V95.2516H226.39C234.222 95.2516 237.956 90.2768 237.956 84.3098C237.956 78.3428 234.226 73.492 226.39 73.492Z" fill="black"/><path d="M341.463 37.5568V110.677H324.177V37.5568H301.049V22.1363H364.591V37.5568H341.463Z" fill="black"/></svg></div>
+    <div class="print-date" id="print-date"></div>
+  </div>
+  <div class="print-hero">
+    <div id="print-greeting" style="font-size:15px;color:#666;margin-bottom:6px"></div>
+    <div class="print-profile-name" id="print-profile-name"></div>
+    <div class="print-tagline" id="print-tagline"></div>
+    <p class="print-desc" id="print-desc"></p>
+  </div>
+  <div class="print-section">
+    <div class="print-section-title">तपाईंको सिकाइ रोडम्याप</div>
+    <ul class="print-list" id="print-learn"></ul>
+  </div>
+  <div class="print-section">
+    <div class="print-section-title">तपाईंका लागि बनाइएका उत्पादहरू</div>
+    <ul class="print-list" id="print-products"></ul>
+  </div>
+  <div class="print-section">
+    <div class="print-section-title">बच्नुपर्ने गल्तीहरू</div>
+    <ul class="print-list" id="print-mistakes"></ul>
+  </div>
+  <div class="print-footer">यो क्विज केवल सूचनात्मक उद्देश्यका लागि हो र वित्तीय सल्लाह गठन गर्दैन। परिणामहरूले तपाईंको उल्लेखित प्राथमिकताहरू प्रतिबिम्बित गर्छन्, नतिजाको ग्यारेन्टी होइन। क्रिप्टोकरेन्सी व्यापारमा महत्त्वपूर्ण जोखिम हुन्छ र सबै लगानीकर्ताका लागि उपयुक्त नहुन सक्छ। bybit.com</div>
+</div>
+
+<footer class="footer">
+  © 2026 Bybit · यो क्विज केवल सूचनात्मक उद्देश्यका लागि हो र वित्तीय सल्लाह गठन गर्दैन। परिणामहरूले तपाईंको उल्लेखित प्राथमिकताहरू प्रतिबिम्बित गर्छन्, नतिजाको ग्यारेन्टी होइन।
+</footer>
+
+<script>
+/* -- ICONS -- */
+const ICONS = {
+  A:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v1m0 6v1m-5-4h1m6 0h1"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+  B:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14"/><path d="M6 20v-4h3v4"/><path d="M10.5 20v-9h3v9"/><path d="M15 20v-14h3v14"/></svg>`,
+  C:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z"/></svg>`,
+  D:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
+  E:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="4" rx="1"/><rect x="16" y="3" width="6" height="4" rx="1"/><rect x="9" y="17" width="6" height="4" rx="1"/><path d="M5 7v4h14V7"/><path d="M12 11v6"/></svg>`,
+  F:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>`,
+  G:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 10-10 10L2 12 12 2z"/></svg>`,
+  H:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+};
+
+/* -- DATA -- */
+const GATEWAY = {
+  category: "सुरुवात",
+  text: "तपाईं आफ्नो क्रिप्टो यात्रामा कहाँ हुनुहुन्छ?",
+  options: [
+    { text: "म अझै आफ्नो पाइला खोजिरहेको छु", track: 1 },
+    { text: "म आधारभूत कुराहरू जान्दछु र निर्माण गरिरहेको छु", track: 2 },
+    { text: "म सक्रिय रूपमा व्यापार गरिरहेको छु", track: 3 },
+    { text: "म गहिरो जाँदैछु - उपज, हेजिङ, वा प्रारम्भिक-चरण", track: 4 }
+  ]
+};
+
+const TRACK_QUESTIONS = {
+  1: [
+    { category: "प्रेरणा", text: "तपाईंलाई क्रिप्टोमा के ल्यायो?", options: [
+      { text: "केही गर्नु अघि म यो के हो र कसरी काम गर्छ बुझ्न चाहन्छु", profile: "A" },
+      { text: "म बजारमा स्थिति निर्माण गर्न सुरु गर्न चाहन्छु", profile: "B" }
+    ]},
+    { category: "चिन्ता", text: "तपाईंको अहिलेको सबैभन्दा ठूलो चिन्ता के हो?", options: [
+      { text: "पूर्ण रूपमा नबुझेकैले गल्ती गर्नु", profile: "A" },
+      { text: "अर्थपूर्ण एक्सपोजर निर्माण गर्न धेरै ढिलो हुनु", profile: "B" }
+    ]},
+    { category: "दृष्टिकोण", text: "तपाईं कसरी सुरु गर्न रुचाउनुहुन्छ?", options: [
+      { text: "कुनै कदम उठाउनु अघि म स्पष्ट मार्गदर्शन चाहन्छु", profile: "A" },
+      { text: "म गरेर सिक्छु - म साना कदमहरू चाल्न सुरु गर्न तयार छु", profile: "B" }
+    ]},
+    { category: "सफलता", text: "तपाईंका लागि सफलता कस्तो देखिन्छ?", options: [
+      { text: "आफ्नै निर्णयहरूमा आत्मविश्वासी र नियन्त्रणमा महसुस गर्नु", profile: "A" },
+      { text: "एउटा पोर्टफोलियो जो म बुझ्छु र समयसँगै स्थिर रूपमा थप्न सक्छु", profile: "B" }
+    ]}
+  ],
+  2: [
+    { category: "सम्पत्ति", text: "तपाईं सक्रिय रूपमा व्यापार नगरेको क्रिप्टोसँग के गर्नुहुन्छ?", options: [
+      { text: "राख्छु - दीर्घकालीन संचय नै रणनीति हो", profile: "B" },
+      { text: "राख्दा कमाउने तरिकाहरू खोज्छु", profile: "D" }
+    ]},
+    { category: "प्रतिफल", text: "तपाईं प्रतिफलबारे कसरी सोच्नुहुन्छ?", options: [
+      { text: "अनुशासित संचयमार्फत समयसँगै स्थिर वृद्धि", profile: "B" },
+      { text: "कुनै पनि क्षणमा पूँजीको प्रत्येक एकाइले के गरिरहेको छ त्यसलाई अधिकतम बनाउनु", profile: "D" }
+    ]},
+    { category: "निराशा", text: "तपाईंलाई सबैभन्दा बढी के कुराले निराश पार्नेछ?", options: [
+      { text: "भावनात्मक निर्णयहरू लिनु जसले मेरो दीर्घकालीन रणनीतिलाई हानि गर्छ", profile: "B" },
+      { text: "उपज कमाउन सक्ने पूँजीलाई निष्क्रिय छोड्नु", profile: "D" }
+    ]},
+    { category: "सफलता", text: "तपाईंका लागि सफलता कस्तो देखिन्छ?", options: [
+      { text: "वर्षौंमा स्थिर रूपमा वृद्धि हुने विविध पोर्टफोलियो", profile: "B" },
+      { text: "मेरो अवस्थित सम्पत्तिबाट अर्थपूर्ण निष्क्रिय आय उत्पन्न गर्नु", profile: "D" }
+    ]}
+  ],
+  3: [
+    { category: "निर्णय", text: "तपाईं व्यापार निर्णयहरू कसरी गर्नुहुन्छ?", options: [
+      { text: "म बजार पढ्छु, चार्टहरू हेर्छु, र मैले पहिचान गरेका संकेतहरूमा काम गर्छु", profile: "C" },
+      { text: "म प्रणालीहरू निर्माण गर्छु र मेरो रणनीतिलाई सकेसम्म स्वचालित गर्छु", profile: "E" }
+    ]},
+    { category: "उपकरण", text: "तपाईंको व्यापार सेटअपमा सबैभन्दा महत्त्वपूर्ण के हो?", options: [
+      { text: "द्रुत कार्यान्वयन, सफा चार्टिङ, र विश्वसनीय अर्डर प्रकारहरू", profile: "C" },
+      { text: "APIs, बटहरू, उन्नत अर्डर नियन्त्रणहरू, र कम-विलम्बता पूर्वाधार", profile: "E" }
+    ]},
+    { category: "निराशा", text: "तपाईंलाई सबैभन्दा बढी के कुराले निराश पार्नेछ?", options: [
+      { text: "पर्याप्त छिटो काम गर्न नसकेकैले अवसर गुमाउनु", profile: "C" },
+      { text: "मैले सञ्चालन गर्ने स्तरमा कार्यान्वयन गर्न पूर्वाधार नहुनु", profile: "E" }
+    ]},
+    { category: "सफलता", text: "तपाईंका लागि सफलता कस्तो देखिन्छ?", options: [
+      { text: "समयसँगै लगातार, नाफामूलक व्यापार प्रदर्शन", profile: "C" },
+      { text: "अधिकांश खुद्रा व्यापारीहरूले कहिल्यै नपुग्ने शुद्धता र बढतका साथ सञ्चालन गर्नु", profile: "E" }
+    ]}
+  ],
+  4: [
+    { category: "प्रेरणाशक्ति", text: "तपाईंलाई क्रिप्टोमा गहिरो जान के तान्छ?", options: [
+      { text: "मुख्यधारामा आउनु अघि असममित अवसरहरू फेला पार्नु", profile: "F" },
+      { text: "मैले गहिरो विश्वास गर्ने सम्पत्तिहरूमा दीर्घकालीन सम्पत्ति निर्माण गर्नु", profile: "G" },
+      { text: "जोखिम व्यवस्थापन गर्नु र मैले पहिले नै बनाएको कुरा जोगाउनु", profile: "H" }
+    ]},
+    { category: "जोखिम", text: "तपाईं जोखिमबारे कसरी सोच्नुहुन्छ?", options: [
+      { text: "असाधारण प्रतिफलको मौकाका लागि उच्च जोखिम स्वीकार गर्छु", profile: "F" },
+      { text: "बलियो सम्पत्तिहरू राखेर र अटकललाई बेवास्ता गरेर जोखिम न्यूनीकरण गर्छु", profile: "G" },
+      { text: "पूँजी जोगाउन प्राथमिकता दिन्छु - नकारात्मक पक्ष सकारात्मक पक्ष अघि आउँछ", profile: "H" }
+    ]},
+    { category: "निराशा", text: "तपाईंलाई सबैभन्दा बढी के कुराले निराश पार्नेछ?", options: [
+      { text: "सबैले मूल्य निर्धारण गरिसकेपछि केहीमा किन्नु", profile: "F" },
+      { text: "व्यापार गर्न वा अल्पकालीन बजार आवाजमा प्रतिक्रिया दिन दबाब पर्नु", profile: "G" },
+      { text: "उचित हेजिङसँग बच्न सकिने महत्त्वपूर्ण नोक्सान लिनु", profile: "H" }
+    ]},
+    { category: "सफलता", text: "तपाईंका लागि सफलता कस्तो देखिन्छ?", options: [
+      { text: "अर्को बजार चक्र परिभाषित गर्ने परियोजनाहरूमा अग्रगामी हुनु", profile: "F" },
+      { text: "न्यूनतम सक्रिय व्यवस्थापनसहित दीर्घकालीन सम्पत्ति संरक्षण", profile: "G" },
+      { text: "भालु बजारमा पनि आफ्नो मूल्य कायम राख्ने पोर्टफोलियो", profile: "H" }
+    ]}
+  ]
+};
+
+const TIEBREAKERS = { 1: "B", 2: "D", 3: "E", 4: "H" };
+
+const PROFILES = {
+  A: {
+    key:"Pathfinder", icon:"🧭", accent:"#00ADD8", accentBg:"rgba(0,173,216,.10)",
+    tagline:"तपाईं सही समयमा सही ठाउँमा हुनुहुन्छ।",
+    desc:"तपाईं यहाँ आधारभूत कुराहरू सिक्न, आत्मविश्वास निर्माण गर्न, र ठूला निर्णयहरू लिनु अघि यो क्षेत्र बुझ्न हुनुहुन्छ। त्यो आधार नै सबथोक हो - र Bybit तपाईंलाई त्यो निर्माण गर्न मद्दत गर्न बनाइएको हो।",
+    learn:[
+      {t:"क्रिप्टो आधारभूत सिद्धान्तहरू",u:"https://partner.bybit.com/b/httpslear"},
+      {t:"बजार आधारभूत कुराहरू",u:"https://partner.bybit.com/b/inv223"},
+      {t:"वालेटहरू बनाम एक्सचेन्ज खाताहरू",u:"https://partner.bybit.com/b/wal223"},
+      {t:"सुरक्षा र ठगी रोकथाम",u:"https://partner.bybit.com/b/secure1"},
+      {t:"अस्थिरता बुझ्नु",u:"https://partner.bybit.com/b/vol1"}
+    ],
+    mistakes:["अनुसन्धान बिना हाइपमा आधारित किन्नु","गलत नेटवर्कमा कोष पठाउनु","खाता सुरक्षालाई बेवास्ता गर्नु","उन्नत उत्पादहरूमा धेरै छिटो जानु","अनौपचारिक लिङ्क वा ढोंगीहरूलाई विश्वास गर्नु"],
+    products:[
+      {t:"One-Click Buy",u:"https://partner.bybit.com/b/buy1"},
+      {t:"Bybit Learn",u:"https://partner.bybit.com/b/learn1"},
+      {t:"Demo Trading",u:"https://partner.bybit.com/b/demo1"},
+      {t:"वाचलिस्ट र मूल्य अलर्टहरू",u:"https://partner.bybit.com/b/2312a"},
+      {t:"Simple Earn",u:"https://partner.bybit.com/b/earn223"}
+    ],
+    cta:"https://partner.bybit.com/b/CRYPTOPATH1"
+  },
+  B: {
+    key:"Builder", icon:"🏗️", accent:"#3499FF", accentBg:"rgba(52,153,255,.10)",
+    tagline:"स्थिर हातहरूले सबैभन्दा ठूला पोर्टफोलियोहरू निर्माण गर्छन्।",
+    desc:"तपाईं अल्पकालीन आवाजमा प्रतिक्रिया दिनुभन्दा स्थिर रूपमा एक्सपोजर निर्माण गर्न चिन्तित हुनुहुन्छ। निरन्तरता र स्पष्ट ढाँचाले तपाईं कसरी सञ्चालन गर्नुहुन्छ भनेर परिभाषित गर्छ - र चक्रवृद्धि ब्याजले ठ्याक्कै त्यसलाई पुरस्कृत गर्छ।",
+    learn:[
+      {t:"पोर्टफोलियो निर्माण",u:"https://partner.bybit.com/b/portfolio2"},
+      {t:"DCA संचय रणनीतिहरू",u:"https://partner.bybit.com/b/dca12"},
+      {t:"विविधीकरण सिद्धान्तहरू",u:"https://partner.bybit.com/b/investing1"},
+      {t:"बजार चक्र सचेतना",u:"https://partner.bybit.com/b/cyclesmg"},
+      {t:"दीर्घकालीन जोखिम व्यवस्थापन",u:"https://partner.bybit.com/b/managemg"}
+    ],
+    mistakes:["अस्थिरतामा आत्तिएर बेच्नु","एउटा सम्पत्तिमा अत्यधिक केन्द्रित गर्नु","हरेक चालको समय मिलाउने प्रयास गर्नु","भावनात्मक रूपमा लगानी गर्नु","आवधिक पोर्टफोलियो समीक्षालाई बेवास्ता गर्नु"],
+    products:[
+      {t:"Spot Trading",u:"https://partner.bybit.com/b/marketsmg"},
+      {t:"Recurring Buy",u:"https://partner.bybit.com/b/recbmg"},
+      {t:"Bybit Earn",u:"https://partner.bybit.com/b/earn223"},
+      {t:"पोर्टफोलियो व्यवस्थापन",u:"https://partner.bybit.com/b/mpmg"},
+      {t:"Staking",u:"https://partner.bybit.com/b/earn223"}
+    ],
+    cta:"https://partner.bybit.com/b/marketsmg"
+  },
+  C: {
+    key:"Tactician", icon:"⚡", accent:"#FF3BD4", accentBg:"rgba(255,59,212,.10)",
+    tagline:"तपाईं बढत फेला पार्न बनाइएको हुनुहुन्छ। ती तिखार्ने गरौं।",
+    desc:"तपाईं बजारमा सक्रिय सहभागिता, व्यावहारिक निर्णय लिने, र छिटो र शुद्धतासाथ कार्यान्वयन गर्न मद्दत गर्ने उपकरणहरू रुचाउनुहुन्छ। गति महत्त्वपूर्ण छ। सही सेटअप हुनु पनि त्यत्तिकै महत्त्वपूर्ण छ।",
+    learn:[
+      {t:"प्राविधिक विश्लेषण",u:"https://partner.bybit.com/b/tamg"},
+      {t:"बजार संरचना र अर्डर प्रवाह",u:"https://partner.bybit.com/b/mktstmg"},
+      {t:"प्रवेश र निकास कार्यान्वयन",u:"https://partner.bybit.com/b/trfmwk"},
+      {t:"तरलता र स्लिपेज",u:"https://partner.bybit.com/b/slpmg"},
+      {t:"जोखिम/पुरस्कार र स्थिति आकार निर्धारण",u:"https://partner.bybit.com/b/posmg"},
+      {t:"व्यापार मनोविज्ञान",u:"https://partner.bybit.com/b/psymg"}
+    ],
+    mistakes:["अत्यधिक व्यापार गर्नु","अत्यधिक ठूलो स्थितिहरू","योजना बिना गतिको पछि लाग्नु","नोक्सानपछि बदलाको व्यापार गर्नु","अल्पकालीन भाग्यलाई सीपसँग भ्रमित गर्नु"],
+    products:[
+      {t:"Advanced Spot Trading",u:"https://partner.bybit.com/b/spotmg"},
+      {t:"Perpetuals",u:"https://partner.bybit.com/b/perps"},
+      {t:"Copy Trading",u:"https://partner.bybit.com/b/copymg"},
+      {t:"Trading Bots",u:"https://partner.bybit.com/b/tbotmg"},
+      {t:"उन्नत अर्डरहरू",u:"https://partner.bybit.com/b/advo"}
+    ],
+    cta:"https://partner.bybit.com/b/marketsmg"
+  },
+  D: {
+    key:"Optimizer", icon:"⚙️", accent:"#30A65F", accentBg:"rgba(48,166,95,.10)",
+    tagline:"तपाईंको पूँजी कहिल्यै सुत्नु हुँदैन।",
+    desc:"तपाईं निष्क्रिय सम्पत्तिहरूलाई उत्पादक बनाउन र तपाईंले राख्नुभएको पूँजीको प्रत्येक एकाइमा प्रतिफल अधिकतम बनाउनमा ध्यान केन्द्रित गर्नुहुन्छ। कतै न कतै सधैं उपज हुन्छ - तपाईं केवल सबैभन्दा राम्रो फेला पार्न चाहनुहुन्छ।",
+    learn:[
+      {t:"स्टेकिङ मेकानिक्स",u:"https://partner.bybit.com/b/stkmg"},
+      {t:"कमाई रणनीतिहरू",u:"https://partner.bybit.com/b/earnstrat"},
+      {t:"ऋण प्रोटोकलहरू",u:"https://partner.bybit.com/b/ldptmg"},
+      {t:"APY बनाम वास्तविक जोखिम",u:"https://partner.bybit.com/b/apymg"},
+      {t:"लकअप बनाम लचिलो ट्रेडअफहरू",u:"https://partner.bybit.com/b/lckmg"},
+      {t:"प्रतिपक्ष जोखिम",u:"https://partner.bybit.com/b/ctptmg"}
+    ],
+    mistakes:["अवास्तविक उपजको पछि लाग्नु","प्रतिफल कहाँबाट आउँछ भनेर बेवास्ता गर्नु","तरलता बाधाहरूलाई कम आँक्नु","उत्पाद सर्तहरू गलत बुझ्नु","उपजलाई जोखिम-मुक्त मान्नु"],
+    products:[
+      {t:"Bybit Earn",u:"https://partner.bybit.com/b/earn223"},
+      {t:"Easy Earn",u:"https://partner.bybit.com/b/easye"},
+      {t:"Fixed Earn",u:"https://partner.bybit.com/b/fxdmg"},
+      {t:"Staking",u:"https://partner.bybit.com/b/ocea"},
+      {t:"Auto Earn",u:"https://partner.bybit.com/b/autoe"}
+    ],
+    cta:"https://partner.bybit.com/b/earn223"
+  },
+  E: {
+    key:"Architect", icon:"🔧", accent:"#C49B52", accentBg:"rgba(196,155,82,.10)",
+    tagline:"तपाईंलाई सरल चाहिँदैन - तपाईंलाई शक्तिशाली चाहिन्छ।",
+    desc:"तपाईं शुद्धतासाथ सञ्चालन गर्नुहुन्छ र सरलीकृत कार्यप्रवाहभन्दा प्रणालीहरू, स्वचालन, र उन्नत उपकरणहरू रुचाउनुहुन्छ। कार्यान्वयन बढत तपाईंको प्राथमिकता हो, र Bybit को पूर्वाधार तपाईंजस्ता मानिसहरूका लागि बनाइएको थियो।",
+    learn:[
+      {t:"डेरिभेटिभ मेकानिक्स",u:"https://partner.bybit.com/b/drvt"},
+      {t:"API व्यापार एकीकरण",u:"https://partner.bybit.com/b/apia"},
+      {t:"रणनीति स्वचालन",u:"https://partner.bybit.com/b/aiprmt"},
+      {t:"कार्यान्वयन गुणस्तर र विलम्बता",u:"https://partner.bybit.com/b/ltcy"},
+      {t:"शुल्क अनुकूलन",u:"https://partner.bybit.com/b/0000f"},
+      {t:"जोखिम नियन्त्रणहरू",u:"https://partner.bybit.com/b/rkctrl"}
+    ],
+    mistakes:["अत्यधिक लिभरेज प्रयोग गर्नु","कमजोर API सुरक्षा अभ्यासहरू","अपरीक्षित रणनीतिहरू स्वचालित गर्नु","लिक्विडेशन जोखिमलाई बेवास्ता गर्नु","जोखिमलाई बेवास्ता गर्दै कार्यान्वयन अनुकूलन गर्नु"],
+    products:[
+      {t:"Derivatives Trading",u:"https://partner.bybit.com/b/trprtl"},
+      {t:"API Trading",u:"https://partner.bybit.com/b/apitr"},
+      {t:"Trading Bots",u:"https://partner.bybit.com/b/tbotmg"},
+      {t:"उन्नत अर्डर उपकरणहरू",u:"https://partner.bybit.com/b/advoty"},
+      {t:"VIP Program",u:"https://partner.bybit.com/b/vipi"},
+      {t:"OTC सेवाहरू",u:"https://partner.bybit.com/b/otcvt"}
+    ],
+    cta:"https://partner.bybit.com/b/trprtl"
+  },
+  F: {
+    key:"Explorer", icon:"🔭", accent:"#A855F7", accentBg:"rgba(168,85,247,.10)",
+    tagline:"अर्को लहर पहिले नै बन्दैछ। तपाईं अग्रिम हुनुहुन्छ।",
+    desc:"तपाईं उभरिँदो इकोसिस्टमहरू, प्रारम्भिक चरणका परियोजनाहरू, र क्रिप्टो स्पेसका किनारहरूतर्फ आकर्षित हुनुहुन्छ - जहाँ उच्चतम जोखिम उच्चतम पुरस्कारसँग भेट्छ। कथनलाई अझै मूल्य निर्धारण गरिएको छैन।",
+    learn:[
+      {t:"टोकेनोमिक्स र परियोजना मूल्यांकन",u:"https://partner.bybit.com/b/tkom"},
+      {t:"DeFi प्रोटोकलहरू र मेकानिक्स",u:"https://partner.bybit.com/b/defimg"},
+      {t:"NFT र Web3 पूर्वाधार",u:"https://partner.bybit.com/b/nftmg"},
+      {t:"अन-चेन विश्लेषण",u:"https://partner.bybit.com/b/ocalfd"},
+      {t:"इकोसिस्टम प्रवृत्तिहरू र कथनहरू",u:"https://partner.bybit.com/b/cryptomg"},
+      {t:"Launchpad गाइड",u:"https://partner.bybit.com/b/lchmg"}
+    ],
+    mistakes:["अनुसन्धान बिना परियोजनाहरूमा FOMO गर्नु","साना क्यापहरूमा तरलता जोखिमलाई बेवास्ता गर्नु","एकल प्रारम्भिक बेटहरूमा अत्यधिक आवंटन गर्नु","स्मार्ट कन्ट्र्याक्ट जोखिमहरूलाई बेवास्ता गर्नु","कथनलाई आधारभूत तत्त्वहरूसँग भ्रमित गर्नु"],
+    products:[
+      {t:"Bybit Web3 Wallet",u:"https://partner.bybit.com/b/stkmg3"},
+      {t:"Launchpad",u:"https://partner.bybit.com/b/lcpdmg"},
+      {t:"Spot Trading",u:"https://partner.bybit.com/b/spotmg"}
+    ],
+    cta:"https://partner.bybit.com/b/stkmg3"
+  },
+  G: {
+    key:"Conviction", icon:"💎", accent:"#FF9C2E", accentBg:"rgba(255,156,46,.10)",
+    tagline:"तपाईं जे विश्वास गर्नुहुन्छ त्यो राख्नुहुन्छ। यो दुर्लभ छ।",
+    desc:"तपाईं चुनिएका सम्पत्तिहरूको दीर्घकालीन थेसिसमा विश्वास गर्नुहुन्छ र सक्रिय व्यापारभन्दा स्वायत्त, स्व-निर्देशित संचय रुचाउनुहुन्छ। कम आवाज। बढी संकेत। हिराको हातहरू हल्लिँदैनन्।",
+    learn:[
+      {t:"मूल्यको भण्डार थेसिस",u:"https://partner.bybit.com/b/strmgv"},
+      {t:"म्याक्रो र Bitcoin चक्रहरू",u:"https://partner.bybit.com/b/btcycl"},
+      {t:"स्व-कस्टडी उत्तम अभ्यासहरू",u:"https://partner.bybit.com/b/bprac"},
+      {t:"कोल्ड स्टोरेज र सुरक्षा",u:"https://partner.bybit.com/b/hdwwll"},
+      {t:"दीर्घकालीन कर निहितार्थहरू",u:"https://partner.bybit.com/b/txmg"}
+    ],
+    mistakes:["शंकाले दीर्घकालीन स्थितिहरू हल्लाउन दिनु","मुख्य होल्डिङहरूमा अत्यधिक व्यापार गर्नु","स्व-कस्टडी विकल्पहरूलाई बेवास्ता गर्नु","सुरक्षा स्वच्छतालाई बेवास्ता गर्नु","अल्पकालीन FUD मा प्रतिक्रिया दिनु"],
+    products:[
+      {t:"Spot Trading - BTC/ETH",u:"https://partner.bybit.com/b/spotmg"},
+      {t:"Recurring Buy",u:"https://partner.bybit.com/b/recbmg"},
+      {t:"Easy Earn",u:"https://partner.bybit.com/b/easye"},
+      {t:"Wallet",u:"https://partner.bybit.com/b/stkmg3"},
+      {t:"हट बनाम कोल्ड वालेट गाइड",u:"https://partner.bybit.com/b/hvsc"}
+    ],
+    cta:"https://partner.bybit.com/b/spotmg"
+  },
+  H: {
+    key:"Sentinel", icon:"🛡️", accent:"#FF6B35", accentBg:"rgba(255,107,53,.10)",
+    tagline:"तपाईं जान्नुहुन्छ कि लाभ जोगाउनु त्यति नै महत्त्वपूर्ण छ जति बनाउनु।",
+    desc:"पूँजी संरक्षण तपाईंको पहिलो प्राथमिकता हो। तपाईं सबै बजार अवस्थाहरूमा नकारात्मक पक्ष, हेजिङ, र एक्सपोजर व्यवस्थापनबारे व्यवस्थित रूपमा सोच्नुहुन्छ। सबैभन्दा राम्रो आक्रमण राम्रो रक्षा हो।",
+    learn:[
+      {t:"विकल्प र फ्युचर्स हेजिङ",u:"https://partner.bybit.com/b/drvt"},
+      {t:"पोर्टफोलियो मार्जिनसहित विकल्प रणनीतिहरू",u:"https://partner.bybit.com/b/ptfmgin"},
+      {t:"संरचित उत्पादहरू",u:"https://partner.bybit.com/b/strcts"},
+      {t:"भिन्न अस्थिरतामा अनुकूलन गर्नु",u:"https://partner.bybit.com/b/adptv"},
+      {t:"सहसम्बन्ध र विविधीकरण",u:"https://partner.bybit.com/b/crlltdv"},
+      {t:"ड्रडाउन व्यवस्थापन",u:"https://partner.bybit.com/b/dwrd"}
+    ],
+    mistakes:["अत्यधिक हेजिङ गरी सकारात्मक पक्ष नष्ट गर्नु","सुरक्षाको लागि धेरै तिर्नु","उपकरणहरूमा प्रतिपक्ष जोखिमलाई बेवास्ता गर्नु","शान्त बजारमा कम हेजिङ गर्नु","हेजहरूलाई नाफा रणनीतिको रूपमा व्यवहार गर्नु"],
+    products:[
+      {t:"Options Trading",u:"https://partner.bybit.com/b/opthmpg"},
+      {t:"Perpetuals",u:"https://partner.bybit.com/b/perps1"},
+      {t:"Structured Products",u:"https://partner.bybit.com/b/strdcddf"},
+      {t:"Margin Trading",u:"https://partner.bybit.com/b/2312a"},
+      {t:"Stable Earn",u:"https://partner.bybit.com/b/easye"}
+    ],
+    cta:"https://partner.bybit.com/b/optsmg"
+  }
+};
+
+/* -- STATE -- */
+let phase = 'gateway';
+let selectedTrack = null;
+let gatewayAnswer = null;
+let trackAnswers = new Array(4).fill(null);
+let currentTrackQ = 0;
+let resultWinner = 'A';
+
+/* -- HELPERS -- */
+function totalSteps(){ return 5; }
+function currentStep(){
+  if(phase === 'gateway') return 1;
+  return 2 + currentTrackQ;
+}
+
+/* -- QUIZ START -- */
+function startQuiz(){
+  phase = 'gateway';
+  selectedTrack = null;
+  gatewayAnswer = null;
+  trackAnswers = new Array(4).fill(null);
+  currentTrackQ = 0;
+  showScreen('screen-quiz','right');
+  showMobileNav(true);
+  renderQuestion();
+}
+
+/* -- RENDER -- */
+function renderQuestion(){
+  const step = currentStep();
+  const total = totalSteps();
+
+  document.getElementById('q-num').textContent = 'प्रश्न ' + String(step).padStart(2,'0');
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = (step/total*100)+'%';
+
+  let q, selectedIdx;
+  if(phase === 'gateway'){
+    q = GATEWAY;
+    selectedIdx = gatewayAnswer;
+  } else {
+    q = TRACK_QUESTIONS[selectedTrack][currentTrackQ];
+    selectedIdx = trackAnswers[currentTrackQ];
+  }
+
+  document.getElementById('q-cat').textContent = q.category;
+  document.getElementById('q-text').textContent = q.text;
+
+  const container = document.getElementById('options');
+  container.innerHTML = '';
+  const badges = ['A','B','C','D'];
+  q.options.forEach((opt,i)=>{
+    const el = document.createElement('div');
+    el.className = 'option' + (selectedIdx===i?' selected':'');
+    const accent = phase==='gateway' ? '#FF9C2E' : (PROFILES[opt.profile]?.accent||'#FF9C2E');
+    el.innerHTML = `
+      <div class="option-badge">${badges[i]}</div>
+      <div class="option-label">${opt.text}</div>
+      <div class="option-check">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4l3 3 5-6" stroke="${accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>`;
+    el.addEventListener('click',()=>selectAnswer(i));
+    container.appendChild(el);
+  });
+
+  const isLast = phase==='track' && currentTrackQ===3;
+  const label = isLast ? 'मेरो परिणाम हेर्नुहोस् →' : 'अर्को →';
+  [document.getElementById('btn-next'),document.getElementById('btn-next-m')].forEach(b=>{
+    if(b){ b.innerHTML=label; b.disabled=(selectedIdx===null); }
+  });
+
+  const showBack = !(phase==='gateway');
+  [document.getElementById('btn-back'),document.getElementById('btn-back-m')].forEach(b=>{
+    if(b) b.style.visibility = showBack?'visible':'hidden';
+  });
+}
+
+/* -- SELECT -- */
+function selectAnswer(index){
+  if(phase==='gateway'){
+    gatewayAnswer = index;
+  } else {
+    trackAnswers[currentTrackQ] = index;
+  }
+
+  document.querySelectorAll('.option').forEach((el,i)=>el.classList.toggle('selected',i===index));
+  [document.getElementById('btn-next'),document.getElementById('btn-next-m')].forEach(b=>{if(b)b.disabled=false;});
+}
+
+/* -- NAV -- */
+function goNext(){
+  if(phase==='gateway'){
+    if(gatewayAnswer===null) return;
+    selectedTrack = GATEWAY.options[gatewayAnswer].track;
+    phase = 'track';
+    currentTrackQ = 0;
+    animateQuestion('right');
+  } else {
+    if(trackAnswers[currentTrackQ]===null) return;
+    if(currentTrackQ < 3){
+      currentTrackQ++;
+      animateQuestion('right');
+    } else {
+      showMobileNav(false);
+      computeAndShowResult();
+    }
+  }
+}
+
+function goBack(){
+  if(phase==='track' && currentTrackQ===0){
+    phase='gateway';
+    animateQuestion('left');
+  } else if(phase==='track' && currentTrackQ>0){
+    currentTrackQ--;
+    animateQuestion('left');
+  }
+}
+
+function animateQuestion(dir){
+  const qc = document.getElementById('q-content');
+  qc.style.transition='opacity .2s cubic-bezier(.4,0,1,1),transform .2s cubic-bezier(.4,0,1,1)';
+  qc.style.opacity='0';
+  qc.style.transform='translateX('+(dir==='right'?'-18px':'18px')+')';
+  setTimeout(()=>{
+    renderQuestion();
+    qc.style.transition='none';
+    qc.style.transform='translateX('+(dir==='right'?'18px':'-18px')+')';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      qc.style.transition='opacity .3s cubic-bezier(0,0,.2,1),transform .3s cubic-bezier(0,0,.2,1)';
+      qc.style.opacity='1';
+      qc.style.transform='translateX(0)';
+    }));
+  },200);
+}
+
+/* -- RESULT -- */
+function computeAndShowResult(){
+  const qs = TRACK_QUESTIONS[selectedTrack];
+  const counts = {};
+  trackAnswers.forEach((ai,qi)=>{
+    if(ai!==null){
+      const prof = qs[qi].options[ai].profile;
+      counts[prof] = (counts[prof]||0)+1;
+    }
+  });
+
+  let winner = TIEBREAKERS[selectedTrack];
+  let max = 0;
+  for(const [k,v] of Object.entries(counts)){
+    if(v>max){ max=v; winner=k; }
+  }
+  resultWinner = winner;
+
+  const p = PROFILES[winner];
+
+  const wrap = document.getElementById('result-icon-wrap');
+  wrap.style.background = p.accentBg;
+  wrap.style.border = '1.5px solid '+p.accent+'40';
+  wrap.style.color = p.accent;
+  document.getElementById('result-icon').innerHTML = ICONS[winner];
+
+  const badge = document.getElementById('result-badge');
+  badge.textContent = 'तपाईंको बाटो';
+  badge.style.background = p.accentBg;
+  badge.style.color = p.accent;
+  badge.style.border = '1px solid '+p.accent+'40';
+
+  const nameEl = document.getElementById('result-name');
+  nameEl.textContent = p.key;
+  nameEl.style.color = p.accent;
+  document.getElementById('result-tagline').textContent = p.tagline;
+  document.getElementById('result-desc').textContent = p.desc;
+  document.getElementById('btn-cta').href = p.cta;
+
+  document.getElementById('result-grid').innerHTML =
+    makeCard('के सिक्ने', p.learn, p.accent, true) +
+    makeCard('बच्नुपर्ने गल्तीहरू', p.mistakes, '#AAAAAA', false) +
+    makeCard('तपाईंका लागि उत्पादहरू', p.products, p.accent, true, p.accentBg, p.accent+'40');
+
+  showScreen('screen-result','right');
+}
+
+function makeCard(title, items, dotColor, isLinks=false, bg='', border=''){
+  const style=[];
+  if(bg) style.push('background:'+bg);
+  if(border) style.push('border-color:'+border);
+  const lis = items.map(item=>{
+    const text = isLinks ? item.t : item;
+    const content = (isLinks && item.u) ? `<a href="${item.u}" target="_blank" rel="noopener">${text}</a>` : text;
+    return `<li><span class="card-dot" style="background:${dotColor}"></span>${content}</li>`;
+  }).join('');
+  return `<div class="result-card" ${style.length?'style="'+style.join(';')+'"':''}>
+    <div class="card-heading">${title}</div>
+    <ul class="card-list">${lis}</ul>
+  </div>`;
+}
+
+/* -- PDF -- */
+function downloadPDF(){
+  const name = document.getElementById('pdf-name').value.trim();
+  const p = PROFILES[resultWinner];
+
+  document.getElementById('print-date').textContent = 'क्रिप्टो सिकाइ बाटो · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('print-greeting').textContent = name ? name+' का लागि तयार गरिएको' : '';
+  document.getElementById('print-profile-name').textContent = p.key;
+  document.getElementById('print-profile-name').style.color = p.accent;
+  document.getElementById('print-tagline').textContent = p.tagline;
+  document.getElementById('print-desc').textContent = p.desc;
+
+  document.getElementById('print-learn').innerHTML = p.learn.map(i=>`<li><span class="print-dot"></span><a href="${i.u}" style="color:inherit;text-decoration:underline;">${i.t}</a></li>`).join('');
+  document.getElementById('print-products').innerHTML = p.products.map(i=>`<li><span class="print-dot"></span><a href="${i.u}" style="color:inherit;text-decoration:underline;">${i.t}</a></li>`).join('');
+  document.getElementById('print-mistakes').innerHTML = p.mistakes.map(i=>`<li><span class="print-dot"></span>${i}</li>`).join('');
+
+  window.print();
+}
+
+/* -- UTILS -- */
+function retake(){
+  phase='gateway'; selectedTrack=null; gatewayAnswer=null;
+  trackAnswers=new Array(4).fill(null); currentTrackQ=0;
+  showMobileNav(false);
+  showScreen('screen-intro','left');
+}
+
+function showScreen(id, dir='right'){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active','anim-fade','anim-slide-right','anim-slide-left');
+    s.style.display='none';
+  });
+  const el = document.getElementById(id);
+  el.style.display='block';
+  void el.offsetWidth;
+  el.classList.add('active');
+  if(id==='screen-intro'||id==='screen-result'){
+    el.classList.add('anim-fade');
+  } else {
+    el.classList.add(dir==='right'?'anim-slide-right':'anim-slide-left');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showMobileNav(visible){
+  const nav = document.getElementById('sticky-nav');
+  if(!nav) return;
+  nav.style.display = visible ? 'block' : 'none';
+}
+
+document.querySelectorAll('.screen').forEach(s=>{if(!s.classList.contains('active'))s.style.display='none';});
+</script>
+</body>
+</html>
